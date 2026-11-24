@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pekugara: find a place to rent in Zimbabwe</title>
+  <meta name="description" content="Rooms, houses and flats to rent across Zimbabwe. Open this listing in the Pekugara app." />
+  <meta name="robots" content="noindex" />
+  <meta property="og:site_name" content="Pekugara" />
+  <meta property="og:title" content="Pekugara: find a place to rent in Zimbabwe" />
+  <meta property="og:description" content="Rooms, houses and flats to rent across Zimbabwe." />
+  <meta property="og:image" content="https://pekugara.com/icon.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <!-- Served for pekugara.com/l/<listing id> and pekugara.com/r/<invite code> (see vercel.json). -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d1117; --surface: #161b22; --border: #21262d;
+      --primary: #2dcc7a; --text: #f0f6fc; --muted: #8b949e;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .wrap { width: 100%; max-width: 420px; }
+    .brand { display: flex; align-items: center; gap: 10px; justify-content: center; margin-bottom: 20px; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; }
+    .brand span { font-weight: 800; font-size: 20px; letter-spacing: -0.3px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+    .photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #1e2a1e; }
+    .body { padding: 20px; }
+    .price { color: var(--primary); font-size: 24px; font-weight: 800; }
+    .price small { color: var(--muted); font-size: 13px; font-weight: 400; }
+    h1 { font-size: 19px; margin-top: 4px; line-height: 1.3; }
+    .meta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; color: var(--muted); font-size: 13px; }
+    .meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .meta svg { width: 14px; height: 14px; }
+    .code { font-size: 34px; font-weight: 800; letter-spacing: 6px; text-align: center; margin: 8px 0 4px; }
+    .lead { color: var(--muted); font-size: 14px; line-height: 1.5; text-align: center; }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      padding: 15px; border-radius: 14px; font-weight: 800; font-size: 15px;
+      text-decoration: none; margin-top: 12px; border: 1px solid var(--border); color: var(--text);
+    }
+    .btn.primary { background: var(--primary); color: #0d1117; border-color: var(--primary); margin-top: 18px; }
+    .btn svg { width: 18px; height: 18px; }
+    .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .note { color: var(--muted); font-size: 12px; text-align: center; margin-top: 14px; line-height: 1.5; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand"><img src="/icon.png" alt="" /><span>Pekugara</span></div>
+
+    <!-- Listing preview -->
+    <section id="listing" class="card hidden">
+      <img id="l-photo" class="photo hidden" alt="" />
+      <div class="body">
+        <div class="price" id="l-price"></div>
+        <h1 id="l-title"></h1>
+        <div class="meta">
+          <span id="l-city">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <b></b>
+          </span>
+          <span id="l-beds" class="hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 14h18M7 9V6h4v3"/></svg>
+            <b></b>
+          </span>
+        </div>
+        <a class="btn primary" id="l-open" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+          Open in the Pekugara app
+        </a>
+        <p class="note">The exact address is shown inside the app.</p>
+      </div>
+    </section>
+
+    <!-- Invite -->
+    <section id="invite" class="card hidden">
+      <div class="body">
+        <p class="lead">You've been invited to Pekugara, the easiest way to find a place to rent in Zimbabwe or to list your property.</p>
+        <div class="code" id="i-code"></div>
+        <p class="lead">Use this invite code when you create your account.</p>
+        <a class="btn primary" id="i-open" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+          I have the app: open it
+        </a>
+      </div>
+    </section>
+
+    <!-- Not found -->
+    <section id="missing" class="card hidden">
+      <div class="body">
+        <h1 style="text-align:center">This listing is no longer available</h1>
+        <p class="lead" style="margin-top:8px">It may have been rented out or removed. There are plenty more places on Pekugara.</p>
+      </div>
+    </section>
+
+    <div class="stores" style="margin-top:14px">
+      <a class="btn" href="https://apps.apple.com/app/pekugara/id6771945941">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        App Store
+      </a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.pekugara.app">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3z"/></svg>
+        Google Play
+      </a>
+    </div>
+    <p class="note">Don't have the app yet? Download it, then come back and tap the link again.</p>
+  </main>
+
+  <script>
+    // Public, read-only anon key (same one shipped in the app). The
+    // listings_masked view never exposes the address or map pin to anon.
+    var SUPABASE_URL = 'https://kowhauefkqbmjgecltsh.supabase.co';
+    var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtvd2hhdWVma3FibWpnZWNsdHNoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNzczNjMsImV4cCI6MjA5Mzk1MzM2M30.huFTICD1AgLBRmiUsdT1DvB7AXilk6z1oGgGkbQ4wyI';
+
+    function show(id) { document.getElementById(id).classList.remove('hidden'); }
+    function text(sel, value) { document.querySelector(sel).textContent = value; }
+
+    var parts = location.pathname.split('/').filter(Boolean);
+    var kind = parts[0];
+    var value = decodeURIComponent(parts[1] || '');
+
+    if (kind === 'r' && /^[A-Za-z0-9]{4,12}$/.test(value)) {
+      var code = value.toUpperCase();
+      text('#i-code', code);
+      document.getElementById('i-open').href = 'pekugara://invite/' + code;
+      document.title = 'Join Pekugara with invite code ' + code;
+      show('invite');
+    } else if (kind === 'l' && /^[0-9a-f-]{36}$/i.test(value)) {
+      document.getElementById('l-open').href = 'pekugara://listing/' + value;
+      fetch(SUPABASE_URL + '/rest/v1/listings_masked?select=title,price,city,bedrooms,image_urls&is_approved=eq.true&id=eq.' + value, {
+        headers: { apikey: ANON_KEY, Authorization: 'Bearer ' + ANON_KEY },
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (rows) {
+          var l = Array.isArray(rows) && rows[0];
+          if (!l) { show('missing'); return; }
+          text('#l-title', l.title || 'Place to rent');
+          document.getElementById('l-price').innerHTML = '';
+          document.getElementById('l-price').append('$' + l.price);
+          var per = document.createElement('small'); per.textContent = ' /month';
+          document.getElementById('l-price').append(per);
+          text('#l-city b', l.city || 'Zimbabwe');
+          if (l.bedrooms) { text('#l-beds b', l.bedrooms + ' bedroom' + (l.bedrooms > 1 ? 's' : '')); show('l-beds'); }
+          if (l.image_urls && l.image_urls[0]) {
+            var img = document.getElementById('l-photo');
+            img.src = l.image_urls[0]; img.alt = l.title || '';
+            show('l-photo');
+          }
+          document.title = (l.title || 'Place to rent') + ' · $' + l.price + '/month · Pekugara';
+          show('listing');
+        })
+        .catch(function () { show('missing'); });
+    } else {
+      location.replace('/');
+    }
+  </script>
+</body>
+</html>
