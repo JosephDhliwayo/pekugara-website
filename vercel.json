@@ -6,11 +6,11 @@
     },
     {
       "source": "/l/:id",
-      "destination": "/share.html"
+      "destination": "/api/share?kind=l&value=:id"
     },
     {
       "source": "/r/:code",
-      "destination": "/share.html"
+      "destination": "/api/share?kind=r&value=:code"
     },
     {
       "source": "/(.*)",
@@ -19,7 +19,7 @@
   ],
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!l/|r/|api/).*)",
       "headers": [
         {
           "key": "Cache-Control",
