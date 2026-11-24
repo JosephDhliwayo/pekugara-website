@@ -36,9 +36,14 @@ const STORE_URLS = {
 }
 const handleStoreClick = platform => window.open(STORE_URLS[platform], '_blank', 'noopener')
 
+// The /docs check lives in its own component so MainSite's hooks always run
+// in the same order (hooks after an early return break React's rules).
 export default function App() {
   if (window.location.pathname === '/docs') return <DocsPage />
+  return <MainSite />
+}
 
+function MainSite() {
   const progressRef = useRef(null)
   const [showEula,      setShowEula]      = useState(false)
   const [showTerms,     setShowTerms]     = useState(false)
