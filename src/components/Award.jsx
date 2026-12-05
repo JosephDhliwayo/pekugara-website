@@ -14,7 +14,7 @@ export default function Award() {
           <img
             src="/award-certificate.jpg"
             alt="Certificate of Excellence awarded to Pekugara, 1st Runner Up, Upcoming Mobile App (Local Development), Zimbabwe ICT Excellence Awards, 4 December 2026"
-            width="881" height="900"
+            width="1400" height="1050"
             loading="lazy"
           />
           <div className="award-photo-glow" aria-hidden="true" />
