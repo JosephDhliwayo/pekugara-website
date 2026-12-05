@@ -487,6 +487,6 @@ A: If you already have accommodation and want to split rent, post a sharing ad f
 
 ---
 
-*For further support, contact us at support@pekugara.com*
+*For further support, message us on WhatsApp at +263 77 128 3006*
 
 *© 2026 Pekugara. All rights reserved.*

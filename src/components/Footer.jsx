@@ -51,7 +51,7 @@ export default function Footer({ onEulaClick, onTermsClick, onStoreClick }) {
             </div>
             <div className="link-col">
               <p className="link-col-title">Support</p>
-              <a href="mailto:support@pekugara.com">support@pekugara.com</a>
+              <a href="https://wa.me/263771283006" target="_blank" rel="noreferrer">WhatsApp: +263 77 128 3006</a>
               <a href="#contact">Contact form</a>
             </div>
           </div>

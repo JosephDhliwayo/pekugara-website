@@ -70,7 +70,7 @@ doc.on('pageAdded', () => {
   const savedBottom = doc.page.margins.bottom
   doc.page.margins.bottom = 0
   doc.fontSize(7.5).fillColor(C.muted).font('Helvetica')
-    .text('pekugara.com  ·  support@pekugara.com  ·  © 2026 Pekugara. All rights reserved.',
+    .text('pekugara.com  ·  WhatsApp: +263 77 128 3006  ·  © 2026 Pekugara. All rights reserved.',
       ML, BOT + 9, { width: W })
   doc.page.margins.bottom = savedBottom
   doc.y = sy
@@ -249,7 +249,7 @@ doc.restore()
 doc.rect(0, PH - 52, PW, 52).fill(C.bg)
 doc.moveTo(0, PH - 52).lineTo(PW, PH - 52).strokeColor(C.border).lineWidth(0.5).stroke()
 doc.fontSize(9).fillColor(C.muted).font('Helvetica')
-  .text('support@pekugara.com', 232, PH - 38).text('pekugara.com', 232, PH - 24)
+  .text('WhatsApp: +263 77 128 3006', 232, PH - 38).text('pekugara.com', 232, PH - 24)
 
 // ═══════════════════════════════════════════════════════════
 // CONTENT  (isContent = true → pageAdded auto-decorates)
@@ -531,9 +531,9 @@ doc.circle(PW / 2, PH / 2, 60).fill(C.green)
 doc.fontSize(30).fillColor(C.white).font('Helvetica-Bold')
   .text('Pekugara', 0, PH / 2 - 42, { align: 'center', width: PW })
 doc.fontSize(11).fillColor(C.greenLight).font('Helvetica')
-  .text('Student housing, simplified.', 0, PH / 2 + 5, { align: 'center', width: PW })
+  .text('Housing, simplified.', 0, PH / 2 + 5, { align: 'center', width: PW })
 doc.fontSize(9).fillColor('#8b949e').font('Helvetica')
-  .text('support@pekugara.com', 0, PH - 74, { align: 'center', width: PW })
+  .text('WhatsApp: +263 77 128 3006', 0, PH - 74, { align: 'center', width: PW })
   .text('pekugara.com',         0, PH - 58, { align: 'center', width: PW })
   .text('© 2026 Pekugara. All rights reserved.', 0, PH - 42, { align: 'center', width: PW })
 

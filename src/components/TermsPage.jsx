@@ -157,9 +157,9 @@ export default function TermsPage({ onClose }) {
           <div className="eula-closing">
             <p>
               By using Pekugara, you confirm you have read and agree to these Terms of Service.
-              For questions, contact us at{' '}
-              <a href="mailto:support@pekugara.com" style={{ color: '#2dcc7a' }}>
-                support@pekugara.com
+              For questions, contact us on WhatsApp at{' '}
+              <a href="https://wa.me/263771283006" target="_blank" rel="noreferrer" style={{ color: '#2dcc7a' }}>
+                +263 77 128 3006
               </a>
             </p>
           </div>

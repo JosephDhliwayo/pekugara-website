@@ -50,6 +50,7 @@ const MILESTONES = [
   { year: '2026', event: 'Launched on iOS App Store' },
   { year: '2026', event: '500+ listings across 10 cities' },
   { year: '2026', event: '2,000+ users onboarded' },
+  { year: '2026', event: '1st Runner Up, Upcoming Mobile App (Local Development), Zimbabwe ICT Excellence Awards' },
 ]
 
 const STATS = [

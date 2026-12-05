@@ -10,6 +10,8 @@ import Hero       from './components/Hero'
 import Features   from './components/Features'
 import HowItWorks from './components/HowItWorks'
 import About      from './components/About'
+import Award      from './components/Award'
+import Founders   from './components/Founders'
 import Contact    from './components/Contact'
 import Footer     from './components/Footer'
 
@@ -221,8 +223,10 @@ function MainSite() {
       <main>
         <Hero onStoreClick={handleStoreClick} />
         <Features />
+        <Award />
         <HowItWorks />
         <About />
+        <Founders />
         <Contact />
       </main>
       <Footer

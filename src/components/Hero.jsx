@@ -15,6 +15,13 @@ const PlayIcon = () => (
   </svg>
 )
 
+const AwardIcon = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="8" r="6"/>
+    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+  </svg>
+)
+
 const PRICES = [120, 85, 150]
 
 export default function Hero({ onStoreClick }) {
@@ -24,9 +31,15 @@ export default function Hero({ onStoreClick }) {
 
       <div className="hero-inner">
         <div className="hero-content">
-          <div className="badge">
-            <span className="badge-dot" />
-            Now on iOS & Android
+          <div className="hero-badges">
+            <a href="#award" className="badge badge-award">
+              <AwardIcon />
+              Award-winning · Zimbabwe ICT Excellence Awards 2026
+            </a>
+            <div className="badge">
+              <span className="badge-dot" />
+              Now on iOS & Android
+            </div>
           </div>
 
           <h1 className="hero-headline">
@@ -35,7 +48,7 @@ export default function Hero({ onStoreClick }) {
           </h1>
 
           <p className="hero-sub">
-            Pekugara connects Zimbabwean renters with verified landlords offering
+            Pekugara, the award-winning rental app, connects Zimbabwean renters with verified landlords offering
             affordable, safe accommodation across the country. Browse listings,
             chat with landlords, and book viewings, all in one app.
           </p>

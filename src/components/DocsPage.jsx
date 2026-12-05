@@ -370,7 +370,7 @@ export default function DocsPage() {
           </section>
 
           <div className="docs-footer">
-            <p>For further support, contact us at <a href="mailto:support@pekugara.com">support@pekugara.com</a></p>
+            <p>For further support, message us on WhatsApp at <a href="https://wa.me/263771283006" target="_blank" rel="noreferrer">+263 77 128 3006</a></p>
             <p>© 2026 Pekugara. All rights reserved.</p>
           </div>
         </main>
