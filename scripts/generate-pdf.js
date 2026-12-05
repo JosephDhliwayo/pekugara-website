@@ -217,7 +217,7 @@ doc.moveTo(20, 128).lineTo(185, 128).strokeColor(C.green).lineWidth(1.5).stroke(
 doc.fontSize(7.5).fillColor('#8b949e').font('Helvetica-Bold').text('CONTENTS', 20, 142)
 const toc = [
   ['01','What is Pekugara?'],['02','Why Use Pekugara?'],['03','Getting Started'],
-  ['04','For Students'],     ['05','For Landlords'],    ['06','Safety & Moderation'],
+  ['04','For Renters'],      ['05','For Landlords'],    ['06','Safety & Moderation'],
   ['07','Account & Profile'],['08','Notifications'],    ['09','FAQ'],
 ]
 let ty = 156
@@ -260,28 +260,30 @@ doc.y = TOP
 
 // ─── 1 ───────────────────────────────────────────────────
 chip('1', 'What is Pekugara?')
-body('Pekugara is a dedicated student housing platform built to connect university and college students in Zimbabwe with verified landlords offering affordable, nearby accommodation. The name Pekugara comes from the Shona word meaning "a place to stay" — and that is exactly what the platform delivers.')
-body('Whether you are a student searching for a safe, affordable room close to campus, or a landlord looking to fill your property with reliable tenants, Pekugara provides a trusted, transparent, and easy-to-use environment to make that connection happen.')
+body('Pekugara is an award-winning rental housing app that connects renters across Zimbabwe, including university and college students, with verified landlords offering affordable, safe accommodation. The name Pekugara comes from the Shona word meaning "a place to stay" — and that is exactly what the platform delivers.')
+note('Award: Pekugara was named 1st Runner Up, Upcoming Mobile App (Local Development), at the Zimbabwe ICT Excellence Awards on 4 December 2026, presented by the Ministry of ICT, Postal & Courier Services.')
+body('Whether you are a renter or student searching for a safe, affordable place to stay, or a landlord looking to fill your property with reliable tenants, Pekugara provides a trusted, transparent, and easy-to-use environment to make that connection happen.')
 
 // ─── 2 ───────────────────────────────────────────────────
 chip('2', 'Why Use Pekugara?')
-h2('For Students')
-body('Finding student accommodation in Zimbabwe has traditionally been stressful, unreliable, and unsafe. Students often rely on word of mouth, social media groups, or unverified agents — leading to fraud, unsafe living conditions, and wasted money. Pekugara solves this by:')
+h2('For Renters')
+body('Finding accommodation in Zimbabwe has traditionally been stressful, unreliable, and unsafe. Renters often rely on word of mouth, social media groups, or unverified agents — leading to fraud, unsafe living conditions, and wasted money. Pekugara solves this by:')
 bullet([
   'Verified listings only — every property is reviewed and approved before appearing in the feed. No fake listings.',
   'Verified landlords — landlords earn a verified badge after identity review, giving you confidence.',
-  'Transparent pricing — rent prices are always displayed upfront. No hidden fees, no surprises.',
-  'Direct communication — message landlords through in-app chat. No agents, no commissions.',
+  'Transparent pricing — rent is always shown upfront. One small 30-day pass ($2 for students, $3 for other renters) is the only fee Pekugara charges you.',
+  'Direct communication — message landlords in the app or call them directly. No agents, no commissions.',
   'Safe environment — built-in reporting and blocking protects you from fraud and harassment.',
-  'Campus proximity — listings display their distance from your university.',
+  'Map view — see listings on a map; students also see the distance to campus.',
+  'Reviews — read ratings of properties and landlords from other renters.',
 ])
 h2('For Landlords')
 bullet([
-  'Free listings — post your property to hundreds of searching students at no cost.',
+  'Free listings — post your property to thousands of searching renters at no cost.',
   'Organised bookings — all viewing requests managed in one place with real-time notifications.',
-  'Pre-qualified leads — students pay a booking fee to confirm serious interest, reducing time-wasters.',
-  'Verified badge — increases student trust and improves your listing visibility in search results.',
-  'Direct messaging — communicate with students without sharing personal contact details prematurely.',
+  'Pre-qualified leads — renters pay for a pass before they can see your address or contact you.',
+  'Verified badge — increases renter trust and improves your listing visibility in search results.',
+  'Private contact details — your phone number and exact address are only shown to renters with an active pass.',
   'Occupancy tracking — see how many spots are filled vs. available at a glance.',
 ])
 
@@ -290,82 +292,94 @@ chip('3', 'Getting Started')
 h2('3.1  Creating an Account')
 numbered([
   'Open the Pekugara app.',
-  'On the Welcome screen tap "Find a Room" (student), "List your property" (landlord), or "I already have an account" (login).',
-  'Fill in your details — name, email, password, and university (students) or phone number (landlords).',
+  'On the Welcome screen tap "Find a Room" (renter), "List your property" (landlord), or "I already have an account" (login).',
+  'Fill in your details — name, phone number or email, and a password. Students switch on "I\'m a student" and choose their university to get the $2 student price.',
   'Read and accept the Terms of Service and EULA.',
   'Tap "Create Account".',
 ])
-note('Your account is created instantly. Students can browse listings immediately. Landlords can post listings right away, but listings require admin approval before going live.')
+note('Your account is created instantly. Renters can browse listings immediately. Landlords can post listings right away, but listings require admin approval before going live.')
 h2('3.2  Logging In')
 numbered([
   'Tap "I already have an account" on the Welcome screen.',
-  'Enter your registered email and password.',
-  'Tap "Sign In".',
+  'Enter your registered phone number or email and your password.',
+  'Tap "Log in". You can also turn on Face ID or fingerprint login from the Account tab.',
 ])
 h2('3.3  Account Verification')
 body('Getting verified adds a visible green badge to your profile and increases trust with other users significantly.')
 bullet([
-  'Students: Profile → Account Verification → submit supporting details (e.g. student ID description).',
-  'Landlords: Profile → Account Verification → an admin reviews your property and identity details.',
+  'Renters: Account → Account Verification → submit supporting details (e.g. ID or student ID description).',
+  'Landlords: Account → Account Verification → an admin reviews your property and identity details.',
 ])
 body('Once approved, a green Verified badge appears on your profile and all your listings.')
 
 // ─── 4 ───────────────────────────────────────────────────
-chip('4', 'For Students')
+chip('4', 'For Renters')
+body('Renters have six tabs: Home, Sharing, Map, Saved, Messages and Account.')
 h2('4.1  Browsing the Home Feed')
-body('After logging in, you land on the Home screen showing all available, admin-approved listings.')
+body('After logging in, you land on the Home screen with Featured Listings at the top and All Listings below. Every listing has been approved by our team.')
 bullet([
-  'Use the search bar at the top to search by city, campus name, or area.',
-  'Use filter chips (Near Campus, Furnished, WiFi, Ensuite) to narrow results quickly.',
+  'Use the search bar to search by city, suburb or area.',
+  'Use the filter chips (Furnished, WiFi, Parking, Bills included, Ensuite) to narrow results.',
   'Pull down on the feed to refresh listings.',
 ])
-h2('4.2  Advanced Search')
-body('Tap the Search tab in the bottom navigation for powerful filtering:')
-bullet([
-  'Price Range — drag the slider to set a maximum monthly rent.',
-  'City — Harare, Bulawayo, Mutare, Gweru, Masvingo.',
-  'University — UZ, MSU, NUST, Midlands State, Africa University.',
-  'Amenities — Furnished, WiFi, Ensuite, Parking, Utilities Included.',
-  'Sort By — Newest, Price Low to High, Price High to Low, Closest to Campus.',
-])
+h2('4.2  Map')
+body('Open the Map tab to see listings on a map. Exact pins and full addresses are shown once you have an active pass.')
 h2('4.3  Saving Listings')
 body('Tap the heart icon on any listing card to save it. Access all saved listings from the Saved tab. Tap the heart again to unsave.')
 h2('4.4  Viewing a Listing in Detail')
-body('Tap any listing card to open the full Detail screen: swipeable image gallery, property title, address, distance to campus, bedroom/bathroom count, monthly rent, landlord card with verification status, and available actions.')
-h2('4.5  Booking a Viewing')
-body('Students pay a $2 USD booking fee via EcoCash to request a viewing. This confirms serious interest and protects landlords from time-wasters.')
+body('Tap any listing card to open the Detail screen: photo gallery, price, rooms, amenities, reviews, the landlord card and available actions. Without a pass you see the city; the full address and map unlock with a pass.')
+h2('4.5  The 30-Day Pass (Booking Fee)')
+body('One small payment gives you a 30-day pass that unlocks, on every listing: full addresses and map locations, messaging and calling landlords, viewing requests, and messaging sharing-ad posters.')
+const pw = [W * 0.62, W * 0.38]
+tHeader(['Who', 'Price for 30 days'], pw)
+tRow(['Students (chose their university at sign-up)', '$2 USD'], pw, false)
+tRow(['All other renters', '$3 USD'], pw, true)
+doc.y += 5
+body('The student price applies for 4 years from when your account was created. The app always shows your price before you pay.')
+h2('4.6  Paying with EcoCash')
 numbered([
-  'On the Detail screen, tap "Pay Booking Fee — $2".',
-  'Enter your EcoCash phone number.',
-  'Tap "Send Payment Request" — approve the USSD prompt on your phone.',
-  'The app confirms your payment automatically within 3 minutes.',
-  'Tap "Request a Viewing" and write a short message to the landlord.',
-  'Tap "Send Request".',
+  'On any listing, tap "Unlock all locations", or try to message or call a landlord. The Booking Fee screen opens and shows your price.',
+  'Enter your EcoCash number (077 or 078) and tap "Pay $2" or "Pay $3".',
+  'A payment prompt appears on your phone. Enter your EcoCash PIN on that prompt. Pekugara never sees your PIN.',
+  'Keep the screen open. The app confirms the payment automatically and unlocks everything.',
 ])
-note('The booking fee is a one-time fee that unlocks viewing requests across all listings. You only pay it once per account.')
-h2('4.6  After Your Booking is Confirmed')
-body('Once a landlord confirms your request, the Home screen switches to a "Housing Confirmed" view showing your property details, the landlord\'s name and phone number, and a direct message button.')
-h2('4.7  Messaging Landlords')
-body('Once the booking fee is paid, tap "Message Landlord" on any listing\'s detail screen. Messages are delivered in real time. All conversations are in the Chats tab. Messages are monitored for guideline violations.')
-h2('4.8  Siyakwamukela AI — Your Housing Assistant')
-body('Not sure where to start? Chat with Siyakwamukela AI, Pekugara\'s built-in AI housing assistant. Describe what you are looking for — budget, city, university, amenities — and it will recommend listings that match, based on your conversation.')
+note('Payments are processed securely by Pesepay. If the prompt does not arrive, the app explains what went wrong and you can try again or choose "Pay on the website instead".')
+h2('4.7  Requesting a Viewing')
+numbered([
+  'With an active pass, open a listing and tap "Request a Viewing".',
+  'Write a short message (for example, when you are available).',
+  'Tap "Send Request". You are notified when the landlord confirms or declines.',
+])
+h2('4.8  Messaging and Calling Landlords')
+body('With an active pass, every listing shows a Message button (in-app chat; all conversations are in the Messages tab) and a Call button (calls the landlord directly). Once a landlord confirms your booking, your Home screen shows your confirmed housing with Message and Call buttons.')
+h2('4.9  Siyakwamukela AI: Your Housing Assistant')
+body('Not sure where to start? Chat with Siyakwamukela AI, Pekugara\'s built-in AI housing assistant. Describe what you are looking for (budget, city, university, amenities) and it will recommend listings that match.')
 note('Your messages are only used to generate recommendations during your session and are never used to train AI models. See the Privacy Policy for details.')
-h2('4.9  Viewing Your Booking Requests')
-body('Go to Profile → My Viewing Requests to track all requests and their current status:')
+h2('4.10  Viewing Your Booking Requests')
+body('Go to Account → My Viewing Requests to track all requests and their current status:')
 const sw = [W * 0.28, W * 0.72]
 tHeader(['Status', 'Meaning'], sw)
 tRow(['Pending',   'The landlord has not yet responded to your request.'], sw, false)
-tRow(['Confirmed', 'The landlord accepted your request — you have housing!'], sw, true)
+tRow(['Confirmed', 'The landlord accepted your request.'], sw, true)
 tRow(['Rejected',  'The landlord declined your request. You may apply elsewhere.'], sw, false)
 tRow(['Cancelled', 'You or the landlord cancelled the request.'], sw, true)
 doc.y += 5
-h2('4.10  House & Room Sharing')
+h2('4.11  House & Room Sharing')
 body('Already have a place but need a roommate to split rent with? Open the Sharing tab to post your own ad or browse ads from others.')
 bullet([
   'If you have a confirmed booking through Pekugara, your sharing ad is verified automatically and goes live immediately.',
-  'If your place isn\'t booked through Pekugara, you can still post — your ad is reviewed by our team before it becomes visible to others.',
+  'If your place isn\'t booked through Pekugara, you can still post. Your ad is reviewed by our team before it becomes visible.',
 ])
-body('Messaging a sharing ad poster requires the same $2 booking fee as messaging a landlord — one payment unlocks both for 30 days.')
+body('Messaging a sharing ad poster uses the same 30-day pass as messaging a landlord. One payment unlocks both.')
+h2('4.12  Reviews')
+body('Once you have booked a place or chatted with a landlord, you can rate and review the property and the landlord. Landlords can also review tenants. See what others said about you in Account → Reviews about me.')
+h2('4.13  Invite Friends, Get a Free Pass')
+numbered([
+  'Go to Account → Invite friends and share your invite code.',
+  'Your friend enters the code when they join.',
+  'When 5 friends you invited become active on Pekugara, you get a free 30-day pass.',
+])
+note('One free pass per person. Invite rewards are for renters; landlord accounts are not eligible.')
 
 // ─── 5 ───────────────────────────────────────────────────
 chip('5', 'For Landlords')
@@ -394,20 +408,22 @@ bullet([
   'Add a minimum of 5 photos, maximum of 10. The first photo becomes the cover image.',
   'Photos should clearly show rooms, bathroom, kitchen, and exterior.',
 ])
-body('Tap "Publish Listing" to submit for admin review. Once approved, your listing goes live and is visible to all students immediately.')
+body('Tap "Publish Listing" to submit for admin review. Once approved, your listing goes live and is visible to all renters immediately.')
 note('Listings with misleading photos or false descriptions will be rejected. Ensure all information is accurate before submitting.')
 h2('5.3  Managing Your Listings')
 body('Go to My Listings to manage properties, view occupancy, and respond to booking requests:')
 const aw = [W * 0.2, W * 0.8]
 tHeader(['Action', 'Result'], aw)
-tRow(['Confirm', 'Student is marked as housed. Their feed locks to your property. They receive an instant push notification.'], aw, false)
-tRow(['Reject',  'Request is declined. Student receives a notification and can apply elsewhere.'], aw, true)
-tRow(['Remove',  'Removes a confirmed student (e.g. moved out). Student is notified housing was cancelled.'], aw, false)
+tRow(['Confirm', 'The renter is marked as housed and their Home screen shows your property. They get an instant push notification.'], aw, false)
+tRow(['Reject',  'Request is declined. The renter is notified and can apply elsewhere.'], aw, true)
+tRow(['Remove',  'Removes a confirmed renter (e.g. moved out). They are notified the housing was cancelled.'], aw, false)
 doc.y += 5
-h2('5.4  Getting Verified')
-body('A Verified badge on your profile and listings significantly increases student trust and improves your visibility in search results.')
+h2('5.4  How Renters Contact You')
+body('Renters with an active pass can message you in the app, call you and send viewing requests. Your phone number and exact address stay hidden from everyone else. Landlords have five tabs: Home, Properties, Browse, Messages and Account. Listing is always free.')
+h2('5.5  Getting Verified')
+body('A Verified badge on your profile and listings significantly increases renter trust and improves your visibility in search results.')
 numbered([
-  'Go to Profile → Account Verification.',
+  'Go to Account → Account Verification.',
   'Tap "Request Verification".',
   'Enter supporting notes (e.g. property ownership details, registration info).',
   'Submit. An admin reviews and notifies you of the outcome.',
@@ -418,7 +434,7 @@ body('If your request is rejected, the reason will be shown and you may reapply 
 chip('6', 'Safety & Moderation')
 h2('6.1  Content Moderation')
 bullet([
-  'All listings are reviewed by a human admin before going live. No unverified listing ever appears to students.',
+  'All listings are reviewed by a human admin before going live. No unverified listing ever appears to renters.',
   'The in-app chat has a built-in offensive language filter that blocks abusive messages before they are sent.',
 ])
 h2('6.2  Reporting a Listing')
@@ -447,32 +463,36 @@ bullet([
   'An automatic report is filed and the moderation team is notified instantly.',
 ])
 h2('6.5  Managing Blocked Users')
-body('Go to Profile → Safety → Blocked users to view all blocked users. Tap "Unblock" next to any user to remove the block.')
+body('Go to Account → Safety → Blocked users to view all blocked users. Tap "Unblock" next to any user to remove the block.')
 
 // ─── 7 ───────────────────────────────────────────────────
 chip('7', 'Account & Profile Management')
 h2('7.1  Editing Your Profile')
 numbered([
-  'Go to the Profile tab.',
+  'Go to the Account tab.',
   'Tap "Edit" next to Personal Info.',
-  'Update your name, university (students), or phone number. Note: email cannot be changed.',
+  'Update your name, phone number, university (students) or bio. Note: email cannot be changed.',
   'Tap "Save" to apply changes.',
 ])
 h2('7.2  Logging Out')
-body('Go to Profile → tap the logout icon in the top-right corner → confirm "Log out".')
+body('Go to Account → tap the logout icon in the top-right corner → confirm "Log out".')
 h2('7.3  Deleting Your Account')
 note('Account deletion is permanent and cannot be undone. All data — listings, bookings, messages, and profile — will be permanently erased.', 'warn')
-body('Go to Profile → scroll to the bottom → tap "Delete Account" → confirm twice in the prompts that appear.')
+body('Go to Account → scroll to the bottom → tap "Delete Account" → confirm twice in the prompts that appear.')
+h2('7.4  Getting Help')
+body('Go to Account → Help & Support → Contact Support to message us on WhatsApp at +263 77 128 3006.')
 
 // ─── 8 ───────────────────────────────────────────────────
 chip('8', 'Notifications')
-body('Pekugara sends both in-app notifications and push notifications to keep you informed in real time. Access all notifications from Profile → the bell icon in the top-right corner.')
+body('Pekugara sends both in-app notifications and push notifications to keep you informed in real time. Access all notifications from Account → the bell icon in the top-right corner.')
 const nw = [W * 0.36, W * 0.22, W * 0.42]
 tHeader(['Notification', 'Recipient', 'Meaning'], nw)
-tRow(['New booking request', 'Landlord', 'A student submitted a viewing request.'], nw, false)
-tRow(['Booking confirmed',   'Student',  'A landlord accepted your viewing request.'], nw, true)
-tRow(['Booking rejected',    'Student',  'A landlord declined your viewing request.'], nw, false)
-tRow(['Booking cancelled',   'Student',  'Your confirmed housing was cancelled.'], nw, true)
+tRow(['New booking request', 'Landlord', 'A renter submitted a viewing request.'], nw, false)
+tRow(['Booking confirmed',   'Renter',  'A landlord accepted your viewing request.'], nw, true)
+tRow(['Booking rejected',    'Renter',  'A landlord declined your viewing request.'], nw, false)
+tRow(['Booking cancelled',   'Renter',  'Your confirmed housing was cancelled.'], nw, true)
+tRow(['New message',         'Everyone', 'Someone sent you a chat message.'], nw, false)
+tRow(['Invite update',       'Renter',   'Someone you invited became active, or you earned your free pass.'], nw, true)
 doc.y += 5
 body('All notifications are marked as read automatically when you open the Notifications screen.')
 
@@ -480,17 +500,23 @@ body('All notifications are marked as read automatically when you open the Notif
 chip('9', 'Frequently Asked Questions')
 const faqs = [
   ['Is Pekugara free to use?',
-   'Yes. Creating an account, browsing listings, saving listings, and messaging landlords are all free. Students pay a one-time $2 USD booking fee via EcoCash to unlock viewing requests.'],
-  ['Why do I need to pay a $2 booking fee?',
-   'The booking fee confirms you are a serious student. It is a one-time fee that unlocks viewing requests across all listings — you do not pay per listing.'],
+   'Creating an account, browsing and saving listings are free. To see full addresses, message or call landlords and request viewings, you buy a 30-day pass: $2 USD for students, $3 USD for other renters, paid with EcoCash.'],
+  ['Why is there a fee, and why is it different for students?',
+   'The pass shows landlords you are serious and protects them from unannounced visits. Students get a lower price ($2). You count as a student if you chose your university at sign-up, for 4 years from when your account was created.'],
+  ['How long does the pass last?',
+   '30 days from when your payment is confirmed. It covers every listing and sharing ad, so you never pay per listing.'],
+  ['How do I get a free pass?',
+   'Go to Account → Invite friends and share your code. When 5 friends you invited become active, you get a free 30-day pass (one per person, renters only).'],
   ['How do I know a listing is genuine?',
    'Every listing is manually reviewed and approved by our moderation team before it appears. Check for the landlord\'s green Verified badge for extra assurance.'],
-  ['I paid the booking fee but the listing was taken. Refund?',
-   'The $2 fee unlocks viewing requests across the entire platform — it is not tied to one listing and is not refundable once paid.'],
-  ['Can a landlord see my contact details?',
-   'Your name and university (students) or phone number (landlords) is shared only after a booking request is made. All earlier communication stays within the secure in-app chat.'],
+  ['I paid but the listing was taken. Refund?',
+   'The pass unlocks every listing for 30 days. It is not tied to one listing, so it is not refundable once paid. You can keep using it for other places.'],
+  ['My EcoCash prompt did not arrive. What do I do?',
+   'Check your EcoCash number (077 or 078) and signal, then tap Try again, or choose "Pay on the website instead". If you were charged but nothing unlocked, message Support on WhatsApp at +263 77 128 3006.'],
+  ['Who can see phone numbers?',
+   'Phone numbers are private. A landlord\'s number is only available to renters with an active pass, through the Call button. You can always talk in the in-app chat instead.'],
   ['What if a landlord never responds to my request?',
-   'Cancel the pending request from Profile → My Viewing Requests at any time and apply to a different property. Consistently unresponsive landlords can be reported.'],
+   'Cancel the pending request from Account → My Viewing Requests at any time and apply to a different property. Consistently unresponsive landlords can be reported.'],
   ['Does listing a property cost anything?',
    'No. Posting listings on Pekugara is completely free for landlords.'],
   ['How long does listing approval take?',
@@ -498,7 +524,7 @@ const faqs = [
   ['What if I experience harassment?',
    'Block the user immediately (⋮ menu → Block in chat). This removes them from your feed and automatically notifies moderation, who review the case within 24 hours.'],
   ['Can non-students use Pekugara?',
-   'General members of the public may register as landlords to list properties. The platform is optimised for the student housing market in Zimbabwe.'],
+   'Yes. Pekugara is open to every renter in Zimbabwe. The "I\'m a student" option at sign-up is optional; students get the lower $2 price and campus-distance search.'],
 ]
 faqs.forEach(([q, a], i) => {
   const qh  = doc.heightOfString(`Q  ${q}`, { width: W - 20, fontSize: 10 })

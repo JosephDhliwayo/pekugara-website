@@ -13,15 +13,15 @@ const LandlordIcon = () => (
 )
 
 const RENTER_STEPS = [
-  { num: '01', title: 'Create an account',     desc: 'Sign up as a renter in under a minute. Students can add their university to search by distance to campus.' },
-  { num: '02', title: 'Search listings',        desc: 'Browse hundreds of verified properties near you using smart filters.' },
-  { num: '03', title: 'Pay the booking fee',    desc: 'Pay a small $2 fee via EcoCash to unlock messaging and book a viewing.' },
+  { num: '01', title: 'Create an account',     desc: 'Sign up as a renter in under a minute. Students add their university to get the $2 student price and campus-distance search.' },
+  { num: '02', title: 'Search listings',        desc: 'Browse hundreds of verified properties with search, filters and the map.' },
+  { num: '03', title: 'Get your 30-day pass',   desc: 'Pay $2 (students) or $3 with EcoCash, approved right on your phone. Unlocks addresses, messaging, calling and viewings for 30 days.' },
   { num: '04', title: 'Move in',                desc: 'Confirm your viewing, get accepted by the landlord, and move into your new home.' },
 ]
 const LANDLORD_STEPS = [
   { num: '01', title: 'Create a landlord account', desc: 'Register as a landlord and get verified by our admin team.' },
   { num: '02', title: 'List your property',         desc: 'Add photos, amenities, price and location. Goes live after admin approval.' },
-  { num: '03', title: 'Receive booking requests',   desc: 'Renters pay a booking fee and send you a viewing request with a message.' },
+  { num: '03', title: 'Receive booking requests',   desc: 'Renters with an active pass message you, call you, or send a viewing request.' },
   { num: '04', title: 'Confirm your tenant',        desc: 'Review renter profiles, confirm the best match, and finalize the arrangement.' },
 ]
 

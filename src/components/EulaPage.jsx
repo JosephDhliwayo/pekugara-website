@@ -46,7 +46,7 @@ export default function EulaPage({ onClose }) {
     {
       num: '7',
       title: 'DISCLAIMER',
-      body: 'Pekugara acts as a platform connecting landlords and students. We do not guarantee the accuracy of listings or the conduct of users.',
+      body: 'Pekugara acts as a platform connecting landlords and renters. We do not guarantee the accuracy of listings or the conduct of users.',
     },
     {
       num: '8',

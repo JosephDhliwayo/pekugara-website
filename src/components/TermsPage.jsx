@@ -3,14 +3,14 @@ export default function TermsPage({ onClose }) {
     {
       num: '1',
       title: 'ACCEPTANCE OF TERMS',
-      body: 'By downloading, installing, or using the Pekugara mobile application or website, you agree to be bound by these Terms of Service. If you do not agree to these terms, do not use Pekugara. These terms apply to all users including students, landlords, and visitors.',
+      body: 'By downloading, installing, or using the Pekugara mobile application or website, you agree to be bound by these Terms of Service. If you do not agree to these terms, do not use Pekugara. These terms apply to all users including renters, students, landlords, and visitors.',
     },
     {
       num: '2',
       title: 'ELIGIBILITY',
       bullets: [
         'You must be at least 18 years old to create an account.',
-        'Students must be enrolled at a recognised university or college in Zimbabwe.',
+        'The student price is for people currently studying at a university or college; you must name your real institution to receive it.',
         'Landlords must be the legitimate owner or authorised agent of any property listed.',
         'You must provide accurate and truthful information during registration.',
         'You may not create more than one account per person.',
@@ -18,13 +18,13 @@ export default function TermsPage({ onClose }) {
     },
     {
       num: '3',
-      title: 'STUDENT ACCOUNTS',
-      body: 'Students may use Pekugara to search for accommodation near their university. A one-time non-refundable booking fee of $2 USD (paid via EcoCash) is required to unlock messaging with landlords and submit a viewing request. This fee is valid for 30 days from payment.',
+      title: 'RENTER ACCOUNTS',
+      body: 'Renters, including students, may use Pekugara to search for accommodation anywhere in Zimbabwe. A non-refundable booking fee, paid via EcoCash, is required to see full addresses, message or call landlords, submit viewing requests and message sharing-ad posters. The fee is $2 USD for students (renters who named their university at sign-up, for 4 years from account creation) and $3 USD for all other renters. Each payment is valid for 30 days. A free 30-day pass may be earned through the invite programme, limited to one per person.',
     },
     {
       num: '4',
       title: 'LANDLORD ACCOUNTS',
-      body: 'Landlords may list properties after their identity has been verified by the Pekugara admin team. All listings are reviewed and approved before becoming visible to students. Landlords must ensure all listing information is accurate, up-to-date, and compliant with Zimbabwean law.',
+      body: 'Landlords may list properties after their identity has been verified by the Pekugara admin team. All listings are reviewed and approved before becoming visible to renters. Landlords must ensure all listing information is accurate, up-to-date, and compliant with Zimbabwean law.',
       bullets: [
         'Listings must represent genuine, available accommodation.',
         'Photos must be of the actual property being listed.',
@@ -50,7 +50,7 @@ export default function TermsPage({ onClose }) {
     {
       num: '6',
       title: 'PAYMENTS & FEES',
-      body: 'The $2 USD booking fee is processed securely via Pesepay and EcoCash. This fee is non-refundable once payment has been confirmed. Pekugara does not handle rent payments between students and landlords. All rental agreements are made directly between the parties.',
+      body: 'The booking fee ($2 USD for students, $3 USD for other renters, valid for 30 days) is processed securely via Pesepay and EcoCash. It is non-refundable once payment has been confirmed. Pekugara does not handle rent payments between renters and landlords. All rental agreements are made directly between the parties.',
     },
     {
       num: '7',
@@ -71,7 +71,7 @@ export default function TermsPage({ onClose }) {
     {
       num: '9',
       title: 'DISCLAIMERS',
-      body: 'Pekugara is a platform that connects students and landlords. We do not own, manage, or inspect any listed properties. We do not guarantee the accuracy of listings, the suitability of accommodation, or the conduct of any user. All agreements made through the platform are solely between the student and landlord.',
+      body: 'Pekugara is a platform that connects renters and landlords. We do not own, manage, or inspect any listed properties. We do not guarantee the accuracy of listings, the suitability of accommodation, or the conduct of any user. All agreements made through the platform are solely between the student and landlord.',
     },
     {
       num: '10',
