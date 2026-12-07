@@ -1,7 +1,7 @@
-# Pekugara Student Housing — User Documentation
+# Pekugara — User Documentation
 
 **Version 1.0.0**
-*Student housing, simplified.*
+*Renting, simplified.*
 
 ---
 
@@ -23,7 +23,7 @@
 
 Pekugara is an award-winning rental housing app that connects renters across Zimbabwe, including university and college students, with verified landlords offering affordable, safe accommodation. It was named 1st Runner Up, Upcoming Mobile App (Local Development), at the Zimbabwe ICT Excellence Awards on 4 December 2026. The name *Pekugara* comes from the Shona word meaning *"a place to stay"* — and that is exactly what the platform delivers.
 
-Whether you are a student searching for a safe, affordable room close to campus, or a landlord looking to fill your property with reliable tenants, Pekugara provides a trusted, transparent, and easy-to-use environment to make that connection happen.
+Whether you are a renter or student searching for a safe, affordable place to stay, or a landlord looking to fill your property with reliable tenants, Pekugara provides a trusted, transparent, and easy-to-use environment to make that connection happen.
 
 ---
 
@@ -31,24 +31,24 @@ Whether you are a student searching for a safe, affordable room close to campus,
 
 ### For Renters
 
-Finding student accommodation in Zimbabwe has traditionally been stressful, unreliable, and unsafe. Students often rely on word of mouth, social media groups, or unverified agents — leading to fraud, unsafe living conditions, and wasted money. Pekugara solves this by:
+Finding a place to rent in Zimbabwe has traditionally been stressful, unreliable, and unsafe. Renters often rely on word of mouth, social media groups, or unverified agents — leading to fraud, unsafe living conditions, and wasted money. Pekugara solves this by:
 
 - **Verified listings only** — every property is reviewed and approved by the Pekugara moderation team before appearing in the feed. No fake listings.
-- **Verified landlords** — landlords can earn a verified badge after identity review, giving students confidence in who they are dealing with.
-- **Transparent pricing** — rent prices are always displayed upfront. No hidden fees, no surprises.
-- **Direct communication** — students message landlords directly through the in-app chat. No third-party agents, no commissions.
-- **Safe environment** — a built-in reporting and blocking system protects students from harassment or fraud, with a moderation team that responds to every report.
-- **Campus proximity** — listings display their distance from your university, making it easy to find accommodation within walking distance.
+- **Verified landlords** — landlords can earn a verified badge after identity review, giving renters confidence in who they are dealing with.
+- **Transparent pricing** — rent prices are always displayed upfront. One small 30-day pass ($2 for students, $3 for other renters) is the only fee Pekugara charges you.
+- **Direct communication** — message landlords in the app or call them directly. No third-party agents, no commissions.
+- **Safe environment** — a built-in reporting and blocking system protects renters from harassment or fraud, with a moderation team that responds to every report.
+- **Map view** — see listings on a map; students also see the distance to their campus.
 
 ### For Landlords
 
-Managing student tenants and marketing your property can be time-consuming and expensive. Pekugara makes it simple by:
+Finding tenants and marketing your property can be time-consuming and expensive. Pekugara makes it simple by:
 
-- **Free listings** — post your property to hundreds of students actively searching for housing, at no cost.
+- **Free listings** — post your property to hundreds of renters actively searching for housing, at no cost.
 - **Organised bookings** — all viewing requests and tenant confirmations are managed in one place, with real-time notifications.
-- **Pre-qualified leads** — students pay a small booking fee to confirm serious interest, reducing time-wasters.
-- **Verified badge** — get a verification badge that increases student trust and improves your listing visibility.
-- **Direct messaging** — communicate with interested students without giving out personal contact details prematurely.
+- **Pre-qualified leads** — renters buy a small 30-day pass to confirm serious interest, reducing time-wasters.
+- **Verified badge** — get a verification badge that increases renter trust and improves your listing visibility.
+- **Direct messaging** — communicate with interested renters without giving out personal contact details prematurely.
 - **Occupancy tracking** — see at a glance how many spots are filled and how many are still available for each property.
 
 ---
@@ -320,7 +320,7 @@ Go to the **My Listings** screen to manage all your posted properties.
 
 ### 5.4 Getting Verified
 
-A **Verified badge** on your profile and listings significantly increases student trust.
+A **Verified badge** on your profile and listings significantly increases renter trust.
 
 To apply:
 1. Go to **Account → Account Verification**.

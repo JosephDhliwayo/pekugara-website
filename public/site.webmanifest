@@ -1,11 +1,11 @@
 {
-  "name": "Pekugara – Student Housing Zimbabwe",
+  "name": "Pekugara – Places to Rent in Zimbabwe",
   "short_name": "Pekugara",
-  "description": "Find verified student accommodation near your university in Zimbabwe.",
+  "description": "Find houses, rooms and flats to rent from verified landlords across Zimbabwe.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0d1117",
-  "theme_color": "#6e40c9",
+  "theme_color": "#2dcc7a",
   "icons": [
     {
       "src": "/icon.png",

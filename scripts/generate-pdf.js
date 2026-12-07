@@ -38,7 +38,7 @@ const doc = new PDFDocument({
   info: {
     Title:   'Pekugara User Documentation',
     Author:  'Pekugara',
-    Subject: 'Student Housing Platform — User Guide v1.0.0',
+    Subject: 'Rental Housing Platform — User Guide v1.0.0',
     Creator: 'Pekugara',
   },
 })
@@ -212,7 +212,7 @@ doc.circle(102, 295, 115).fill('#1a2332')
 doc.circle(102, 295, 78).fill('#1e2d40')
 doc.circle(102, 295, 42).fill(C.green)
 doc.fontSize(25).fillColor(C.white).font('Helvetica-Bold').text('Pekugara', 20, 76, { width: 170 })
-doc.fontSize(9.5).fillColor(C.green).font('Helvetica').text('Student housing, simplified.', 20, 108, { width: 170 })
+doc.fontSize(9.5).fillColor(C.green).font('Helvetica').text('Renting, simplified.', 20, 108, { width: 170 })
 doc.moveTo(20, 128).lineTo(185, 128).strokeColor(C.green).lineWidth(1.5).stroke()
 doc.fontSize(7.5).fillColor('#8b949e').font('Helvetica-Bold').text('CONTENTS', 20, 142)
 const toc = [
@@ -233,7 +233,7 @@ doc.fontSize(34).fillColor(C.ink).font('Helvetica-Bold').text('User', 232, 114)
 doc.fontSize(34).fillColor(C.green).font('Helvetica-Bold').text('Documentation', 232, 154)
 doc.moveTo(232, 200).lineTo(232 + 316, 200).strokeColor(C.green).lineWidth(2).stroke()
 doc.fontSize(11).fillColor(C.body).font('Helvetica')
-  .text('A complete guide to finding student accommodation\nin Zimbabwe using the Pekugara app.', 232, 210, { width: 316, lineGap: 4 })
+  .text('A complete guide to finding a place to rent\nin Zimbabwe using the Pekugara app.', 232, 210, { width: 316, lineGap: 4 })
 const pills = ['500+ Listings', '10+ Cities', 'Verified Landlords', 'Free to Download']
 let px = 232, py = 262
 pills.forEach(pill => {

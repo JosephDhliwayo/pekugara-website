@@ -28,7 +28,7 @@ export default function DocsPage() {
           <img src="/icon.png" alt="Pekugara" className="docs-logo" />
           <div>
             <h1>User Documentation</h1>
-            <p>Version 1.0.0 · Student housing, simplified.</p>
+            <p>Version 1.0.0 · Renting, simplified.</p>
           </div>
           <a
             href="/pekugara-user-documentation.pdf"
