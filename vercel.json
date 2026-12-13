@@ -13,13 +13,17 @@
       "destination": "/api/share?kind=r&value=:code"
     },
     {
+      "source": "/request/:id",
+      "destination": "/api/share?kind=req&value=:id"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
     {
-      "source": "/((?!l/|r/|api/).*)",
+      "source": "/((?!l/|r/|request/|api/).*)",
       "headers": [
         {
           "key": "Cache-Control",

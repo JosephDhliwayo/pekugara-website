@@ -91,6 +91,31 @@
       </div>
     </section>
 
+    <!-- Housing request -->
+    <section id="request" class="card hidden">
+      <div class="body">
+        <div class="price" id="r-budget"></div>
+        <h1 id="r-title">Looking for a place to rent</h1>
+        <div class="meta">
+          <span id="r-city">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <b></b>
+          </span>
+          <span id="r-beds" class="hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 14h18M7 9V6h4v3"/></svg>
+            <b></b>
+          </span>
+        </div>
+        <p id="r-desc" class="hidden" style="color:var(--muted);font-size:14px;line-height:1.5;margin-top:10px"></p>
+        <p id="r-amenities" class="hidden" style="color:var(--muted);font-size:12px;margin-top:8px"></p>
+        <a class="btn primary" id="r-open" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+          Open in the Pekugara app
+        </a>
+        <p class="note">Can you help? Send an offer directly on Pekugara.</p>
+      </div>
+    </section>
+
     <!-- Not found -->
     <section id="missing" class="card hidden">
       <div class="body">
@@ -154,6 +179,33 @@
           }
           document.title = (l.title || 'Place to rent') + ' · $' + l.price + '/month · Pekugara';
           show('listing');
+        })
+        .catch(function () { show('missing'); });
+    } else if (kind === 'request' && /^[0-9a-f-]{36}$/i.test(value)) {
+      document.getElementById('r-open').href = 'pekugara://request/' + value;
+      fetch(SUPABASE_URL + '/rest/v1/housing_requests?select=budget_min,budget_max,city,bedrooms,amenities,description&is_approved=eq.true&id=eq.' + value, {
+        headers: { apikey: ANON_KEY, Authorization: 'Bearer ' + ANON_KEY },
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (rows) {
+          var r = Array.isArray(rows) && rows[0];
+          if (!r) { show('missing'); return; }
+          var budgetEl = document.getElementById('r-budget');
+          var budgetStr = (r.budget_min && r.budget_min > 0) ? '$' + r.budget_min + '–$' + r.budget_max : 'Up to $' + r.budget_max;
+          budgetEl.textContent = budgetStr;
+          var per = document.createElement('small'); per.textContent = '/month'; budgetEl.append(per);
+          text('#r-city b', r.city || 'Zimbabwe');
+          if (r.bedrooms != null) {
+            text('#r-beds b', r.bedrooms === 0 ? 'Studio' : r.bedrooms + ' bedroom' + (r.bedrooms > 1 ? 's' : ''));
+            show('r-beds');
+          }
+          if (r.description) { text('#r-desc', r.description); show('r-desc'); }
+          if (r.amenities && r.amenities.length > 0) {
+            text('#r-amenities', r.amenities.join(' · '));
+            show('r-amenities');
+          }
+          document.title = 'Housing request · ' + (r.city || 'Zimbabwe') + ' · Pekugara';
+          show('request');
         })
         .catch(function () { show('missing'); });
     } else {

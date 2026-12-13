@@ -29,6 +29,16 @@ function previewImage(url) {
     + '?width=1200&height=630&resize=cover&quality=70';
 }
 
+async function getHousingRequest(id) {
+  const res = await fetch(
+    `${SUPABASE_URL}/rest/v1/housing_requests?select=budget_min,budget_max,city,bedrooms,amenities&is_approved=eq.true&id=eq.${id}`,
+    { headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` } },
+  );
+  if (!res.ok) return null;
+  const rows = await res.json();
+  return Array.isArray(rows) ? rows[0] || null : null;
+}
+
 async function getListing(id) {
   const res = await fetch(
     `${SUPABASE_URL}/rest/v1/listings_masked?select=title,price,city,bedrooms,image_urls&is_approved=eq.true&id=eq.${id}`,
@@ -79,6 +89,19 @@ export default async function handler(req, res) {
       image = previewImage(listing.image_urls?.[0]);
     } else {
       title = 'This listing is no longer available';
+    }
+  } else if (kind === 'req' && /^[0-9a-f-]{36}$/i.test(value)) {
+    url = `${SITE}/request/${value}`;
+    const req = await getHousingRequest(value).catch(() => null);
+    if (req) {
+      const budgetText = (req.budget_min && req.budget_min > 0)
+        ? `$${req.budget_min}–$${req.budget_max}/month`
+        : `Up to $${req.budget_max}/month`;
+      title = `Housing request · ${req.city || 'Zimbabwe'} · Pekugara`;
+      description = `${budgetText} · Looking for a place to rent in ${req.city || 'Zimbabwe'}. Help find them a home on Pekugara.`;
+    } else {
+      title = 'Housing request · Pekugara';
+      description = 'Someone is looking for a place to rent in Zimbabwe. See their request on Pekugara.';
     }
   } else if (kind === 'r' && /^[A-Za-z0-9]{4,12}$/.test(value)) {
     const code = value.toUpperCase();
