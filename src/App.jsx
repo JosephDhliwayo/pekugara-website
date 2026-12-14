@@ -11,7 +11,6 @@ import Features   from './components/Features'
 import HowItWorks from './components/HowItWorks'
 import About      from './components/About'
 import Award      from './components/Award'
-import Founders   from './components/Founders'
 import Contact    from './components/Contact'
 import Footer     from './components/Footer'
 
@@ -226,7 +225,6 @@ function MainSite() {
         <Award />
         <HowItWorks />
         <About />
-        <Founders />
         <Contact />
       </main>
       <Footer
