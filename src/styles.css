@@ -420,6 +420,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* Qualitative stats (words instead of counts) — smaller so they fit the column */
 .stat-num.stat-qual,
 .about-stat-num.stat-qual { font-size: 15px; font-weight: 700; letter-spacing: .2px; }
+/* Live counts pulled from the database (match the static stat styling) */
+.stat-num-live       { font-size: 26px; font-weight: 800; color: var(--primary); }
+.about-stat-num-live { font-size: 22px; font-weight: 800; color: var(--primary); }
+@media (max-width: 600px) { .stat-num-live { font-size: 20px; } }
 .stat-divider { width: 1px; height: 36px; background: var(--border); }
 
 /* Neon border */

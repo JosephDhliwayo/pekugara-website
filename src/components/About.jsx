@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useLiveCounts, LiveStat } from './LiveStat'
 
 const TargetIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -54,8 +55,8 @@ const MILESTONES = [
 ]
 
 const STATS = [
-  { num: '1800+',      label: 'Users' },
-  { num: '60+',        label: 'Landlords' },
+  { live: 'users',     label: 'Users',        ph: 1800 },
+  { live: 'landlords', label: 'Landlords',    ph: 60 },
   { num: 'Weekly',     label: 'New listings', qual: true },
   { num: 'Nationwide', label: 'Coverage',     qual: true },
 ]
@@ -63,6 +64,7 @@ const STATS = [
 export default function About() {
   const [activeTab, setActiveTab] = useState('mission')
   const active = TABS.find(t => t.key === activeTab)
+  const counts = useLiveCounts()
 
   return (
     <section id="about" className="about">
@@ -85,7 +87,9 @@ export default function About() {
           <div className="about-stats">
             {STATS.map(s => (
               <div key={s.label} className="about-stat">
-                <span className={`about-stat-num ${s.qual ? 'stat-qual' : 'stat-num'}`}>{s.num}</span>
+                {s.live
+                  ? <LiveStat value={counts[s.live]} placeholderNum={s.ph} className="about-stat-num-live" />
+                  : <span className={`about-stat-num ${s.qual ? 'stat-qual' : 'stat-num'}`}>{s.num}</span>}
                 <span className="about-stat-label">{s.label}</span>
               </div>
             ))}

@@ -1,4 +1,5 @@
 import DocsAnimIcon from './DocsAnimIcon'
+import { useLiveCounts, LiveStat } from './LiveStat'
 
 const APPLE_STORE_URL = '#'
 const PLAY_STORE_URL  = '#'
@@ -25,6 +26,7 @@ const AwardIcon = () => (
 const PRICES = [120, 85, 150]
 
 export default function Hero({ onStoreClick }) {
+  const counts = useLiveCounts()
   return (
     <section id="home" className="hero">
       <div className="hero-glow" />
@@ -76,12 +78,12 @@ export default function Hero({ onStoreClick }) {
 
           <div className="hero-stats">
             <div className="stat">
-              <span className="stat-num">1800+</span>
+              <LiveStat value={counts.renters} placeholderNum={1800} className="stat-num-live" />
               <span className="stat-label">Renters</span>
             </div>
             <div className="stat-divider" />
             <div className="stat">
-              <span className="stat-num">60+</span>
+              <LiveStat value={counts.landlords} placeholderNum={60} className="stat-num-live" />
               <span className="stat-label">Landlords</span>
             </div>
             <div className="stat-divider" />
