@@ -85,7 +85,7 @@ const SharingIcon = () => (
 
 const FEATURES = [
   { Icon: SearchIcon,  title: 'Smart Search',       desc: 'Search by city, suburb or area and filter by Furnished, WiFi, Parking, Bills included or Ensuite. Find what you need in seconds.' },
-  { Icon: MapIcon,     title: 'Map View',           desc: 'See listings on a map and find places in the exact area you want to live.' },
+  { Icon: MapIcon,     title: 'Live Map',           desc: 'Every listing pinned on a live map, updated in real time, so you can find places in the exact area you want to live.' },
   { Icon: AIIcon,      title: 'Siyakwamukela AI',   desc: 'Chat with our AI housing assistant to get personalised accommodation recommendations based on what you’re looking for.' },
   { Icon: VerifiedIcon,title: 'Verified Landlords', desc: "Every landlord goes through an identity verification process so you know who you're dealing with." },
   { Icon: ChatIcon,    title: 'Message or Call',    desc: 'Chat with landlords in the app or call them directly to ask questions and arrange a viewing.' },

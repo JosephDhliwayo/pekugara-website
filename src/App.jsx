@@ -115,6 +115,8 @@ function MainSite() {
         const el = e.target
         const raw = el.textContent
         const num = parseInt(raw.replace(/\D/g,''), 10)
+        // Qualitative stats (e.g. "Nationwide") have no number — leave as-is.
+        if (Number.isNaN(num)) { countObserver.unobserve(el); return }
         const suffix = raw.replace(/\d/g,'')
         let cur = 0
         const step = Math.ceil(num / 50)

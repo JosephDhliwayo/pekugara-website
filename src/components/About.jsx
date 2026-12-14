@@ -47,17 +47,17 @@ const TABS = [
 const MILESTONES = [
   { year: '2021', event: 'The idea is born, originally envisioned as a WhatsApp chatbot for student housing' },
   { year: '2025', event: 'Pekugara reimagined as a full mobile platform and founded in Harare' },
-  { year: '2026', event: 'Launched on iOS App Store' },
-  { year: '2026', event: '500+ listings across 10 cities' },
-  { year: '2026', event: '2,000+ users onboarded' },
+  { year: '2026', event: 'Launched on iOS and Android' },
+  { year: '2026', event: 'Opened up to all renters, not just students' },
+  { year: '2026', event: '1,800+ users onboarded' },
   { year: '2026', event: '1st Runner Up, Upcoming Mobile App (Local Development), Zimbabwe ICT Excellence Awards' },
 ]
 
 const STATS = [
-  { num: '500+',  label: 'Listings' },
-  { num: '2000+', label: 'Users' },
-  { num: '10+',   label: 'Cities' },
-  { num: '100+',  label: 'Landlords' },
+  { num: '1800+',      label: 'Users' },
+  { num: '60+',        label: 'Landlords' },
+  { num: 'Weekly',     label: 'New listings', qual: true },
+  { num: 'Nationwide', label: 'Coverage',     qual: true },
 ]
 
 export default function About() {
@@ -85,7 +85,7 @@ export default function About() {
           <div className="about-stats">
             {STATS.map(s => (
               <div key={s.label} className="about-stat">
-                <span className="about-stat-num stat-num">{s.num}</span>
+                <span className={`about-stat-num ${s.qual ? 'stat-qual' : 'stat-num'}`}>{s.num}</span>
                 <span className="about-stat-label">{s.label}</span>
               </div>
             ))}

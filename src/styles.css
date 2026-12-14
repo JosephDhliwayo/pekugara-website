@@ -417,6 +417,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .stat { display: flex; flex-direction: column; gap: 2px; }
 .stat-num { font-size: 26px; font-weight: 800; color: var(--primary); }
 .stat-label { font-size: 12px; color: var(--muted); }
+/* Qualitative stats (words instead of counts) — smaller so they fit the column */
+.stat-num.stat-qual,
+.about-stat-num.stat-qual { font-size: 15px; font-weight: 700; letter-spacing: .2px; }
 .stat-divider { width: 1px; height: 36px; background: var(--border); }
 
 /* Neon border */

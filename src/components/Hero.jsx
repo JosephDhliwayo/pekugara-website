@@ -76,18 +76,18 @@ export default function Hero({ onStoreClick }) {
 
           <div className="hero-stats">
             <div className="stat">
-              <span className="stat-num">500+</span>
-              <span className="stat-label">Listings</span>
-            </div>
-            <div className="stat-divider" />
-            <div className="stat">
-              <span className="stat-num">2000+</span>
+              <span className="stat-num">1800+</span>
               <span className="stat-label">Renters</span>
             </div>
             <div className="stat-divider" />
             <div className="stat">
-              <span className="stat-num">10+</span>
-              <span className="stat-label">Cities</span>
+              <span className="stat-num">60+</span>
+              <span className="stat-label">Landlords</span>
+            </div>
+            <div className="stat-divider" />
+            <div className="stat">
+              <span className="stat-num stat-qual">Nationwide</span>
+              <span className="stat-label">Coverage</span>
             </div>
           </div>
         </div>
