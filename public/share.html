@@ -93,10 +93,14 @@
 
     <!-- Housing request -->
     <section id="request" class="card hidden">
+      <div style="background:var(--primary)14;border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:10px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <span style="color:var(--primary);font-size:13px;font-weight:700;letter-spacing:0.3px">SOMEONE IS LOOKING FOR A HOME</span>
+      </div>
       <div class="body">
+        <p style="color:var(--muted);font-size:13px;margin-bottom:10px">This person needs a place to rent. Do you have a property or know someone who does?</p>
         <div class="price" id="r-budget"></div>
-        <h1 id="r-title">Looking for a place to rent</h1>
-        <div class="meta">
+        <div class="meta" style="margin-top:8px">
           <span id="r-city">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
             <b></b>
@@ -108,11 +112,11 @@
         </div>
         <p id="r-desc" class="hidden" style="color:var(--muted);font-size:14px;line-height:1.5;margin-top:10px"></p>
         <p id="r-amenities" class="hidden" style="color:var(--muted);font-size:12px;margin-top:8px"></p>
-        <a class="btn primary" id="r-open" href="#">
+        <a class="btn primary" id="r-open" href="#" style="margin-top:16px">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
-          Open in the Pekugara app
+          Send them an offer on Pekugara
         </a>
-        <p class="note">Can you help? Send an offer directly on Pekugara.</p>
+        <p class="note" style="margin-top:10px">Open the app, find this request, and send your offer directly.</p>
       </div>
     </section>
 
